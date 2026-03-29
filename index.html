@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Cardenal - Menú Vertical</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: linear-gradient(135deg, #d94b2b 0%, #f2d6a2 45%, #2f7a4a 100%);
+      font-family: Georgia, "Times New Roman", serif;
+      color: #3e2318;
+      display: flex;
+      justify-content: center;
+    }
+
+    .poster {
+      width: 820px;
+      min-height: 1450px;
+      background:
+        radial-gradient(circle at top left, rgba(212, 173, 103, 0.28), transparent 22%),
+        radial-gradient(circle at bottom right, rgba(139, 46, 31, 0.18), transparent 24%),
+        linear-gradient(180deg, #fffaf2 0%, #f8efe1 100%);
+      border: 18px solid #8b2e1f;
+      outline: 7px solid #d2ad67;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.22);
+      padding: 30px 34px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .poster::before,
+    .poster::after {
+      content: "✦ ✦ ✦";
+      position: absolute;
+      color: rgba(139, 46, 31, 0.14);
+      font-size: 28px;
+      letter-spacing: 8px;
+    }
+
+    .poster::before { top: 16px; left: 24px; }
+    .poster::after { bottom: 16px; right: 24px; }
+
+    .papel-picado {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .flag {
+      height: 54px;
+      border-radius: 0 0 12px 12px;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: bold;
+      box-shadow: inset 0 -8px 0 rgba(255,255,255,0.14);
+    }
+
+    .flag:nth-child(6n+1), .flag:nth-child(6n+4) { background: #c13b2a; }
+    .flag:nth-child(6n+2), .flag:nth-child(6n+5) { background: #2f7a4a; }
+    .flag:nth-child(6n+3), .flag:nth-child(6n+6) { background: #d2ad67; color: #6b3f24; }
+
+    .header {
+      text-align: center;
+      border-bottom: 3px solid #b88445;
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+    }
+
+    .kicker {
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: #8b2e1f;
+      font-size: 15px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 64px;
+      line-height: 1;
+      color: #8b2e1f;
+      text-shadow: 1px 1px 0 #f3dbc0;
+    }
+
+    .subtitle {
+      margin-top: 10px;
+      font-style: italic;
+      font-size: 24px;
+      color: #5a3425;
+    }
+
+    .info {
+      margin-top: 14px;
+      font-size: 18px;
+      line-height: 1.55;
+    }
+
+    .intro {
+      margin: 18px 0 22px;
+      text-align: center;
+      font-size: 18px;
+      line-height: 1.6;
+      background: #fff4e5;
+      border: 2px solid #d2ad67;
+      border-radius: 14px;
+      padding: 14px 18px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .photo {
+      background: #f4e2c7;
+      border: 2px solid #b88445;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+    }
+
+    .photo img {
+      display: block;
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .caption {
+      padding: 10px 12px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: bold;
+      color: #7a4a2a;
+      background: #fffaf2;
+    }
+
+    .sections {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .section {
+      border: 2px solid #d2ad67;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.82);
+      padding: 16px 18px;
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+    }
+
+    .section h2 {
+      margin: 0 0 12px;
+      color: #8b2e1f;
+      font-size: 30px;
+      text-transform: lowercase;
+      border-bottom: 2px solid #e0c08a;
+      padding-bottom: 6px;
+    }
+
+    .item {
+      margin-bottom: 12px;
+    }
+
+    .item:last-child { margin-bottom: 0; }
+
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: baseline;
+      font-size: 21px;
+      font-weight: bold;
+    }
+
+    .dish {
+      color: #3d2318;
+    }
+
+    .price {
+      color: #8b2e1f;
+      white-space: nowrap;
+    }
+
+    .desc {
+      margin-top: 4px;
+      font-size: 17px;
+      line-height: 1.45;
+      color: #5f4332;
+    }
+
+    .footer {
+      margin-top: 24px;
+      border-top: 3px solid #b88445;
+      padding-top: 14px;
+      font-size: 15px;
+      line-height: 1.55;
+      background: rgba(255,250,242,0.7);
+      border-radius: 10px;
+    }
+
+    .footer strong {
+      color: #8b2e1f;
+    }
+
+    @media print {
+      body { background: white; padding: 0; }
+      .poster {
+        box-shadow: none;
+        margin: 0;
+        width: 100%;
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="poster">
+    <div class="papel-picado">
+      <div class="flag">✿</div>
+      <div class="flag">✦</div>
+      <div class="flag">❀</div>
+      <div class="flag">✿</div>
+      <div class="flag">✦</div>
+      <div class="flag">❀</div>
+    </div>
+
+    <div class="header">
+      <div class="kicker">Menú tradicional mexicano</div>
+      <h1>El Cardenal</h1>
+      <div class="subtitle">Comida tradicional mexicana</div>
+      <div class="info">
+        <div><strong>Dirección:</strong> Calle de la Palma 23, Centro Histórico, Ciudad de México</div>
+        <div><strong>Teléfono:</strong> +52 55 5521 3080</div>
+        <div><strong>Horario:</strong> Abierto todos los días de 8:00 a.m. a 6:30 p.m.</div>
+      </div>
+    </div>
+
+    <div class="intro">
+      Este restaurante es famoso por su comida tradicional mexicana y su desayuno auténtico.
+      Los precios están en pesos mexicanos (MXN).
+    </div>
+
+    <div class="gallery">
+      <div class="photo">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/FOOD%20Chilaquiles%201.jpg" alt="Chilaquiles con pollo">
+        <div class="caption">Chilaquiles con pollo</div>
+      </div>
+      <div class="photo">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tacos%20Carnitas.jpg" alt="Carnitas estilo Michoacán">
+        <div class="caption">Carnitas estilo Michoacán</div>
+      </div>
+      <div class="photo">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Oaxacanhotchocolate.jpg" alt="Chocolate caliente mexicano">
+        <div class="caption">Chocolate caliente</div>
+      </div>
+      <div class="photo">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pan%20dulce%20-%20pastries%20in%20Mexico.jpg" alt="Pan dulce mexicano">
+        <div class="caption">Pan dulce mexicano</div>
+      </div>
+    </div>
+
+    <div class="sections">
+      <section class="section">
+        <h2>el desayuno</h2>
+        <div class="item">
+          <div class="topline"><span class="dish">1. Huevos al gusto</span><span class="price">$128 MXN</span></div>
+          <div class="desc">Huevos preparados como quieras, como fritos o revueltos, con tortillas.</div>
+        </div>
+        <div class="item">
+          <div class="topline"><span class="dish">2. Huevos con longaniza</span><span class="price">$165 MXN</span></div>
+          <div class="desc">Huevos con salchicha mexicana, servidos calientes.</div>
+        </div>
+        <div class="item">
+          <div class="topline"><span class="dish">3. Omelette de champiñones</span><span class="price">$148 MXN</span></div>
+          <div class="desc">Omelette con champiñones y huevo, suave y caliente.</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>el almuerzo</h2>
+        <div class="item">
+          <div class="topline"><span class="dish">1. Chilaquiles con pollo</span><span class="price">$175 MXN</span></div>
+          <div class="desc">Tortillas con salsa roja o verde, pollo, queso y crema.</div>
+        </div>
+        <div class="item">
+          <div class="topline"><span class="dish">2. Huarache con costilla</span><span class="price">$230 MXN</span></div>
+          <div class="desc">Tortilla gruesa con frijoles y carne de costilla arriba.</div>
+        </div>
+        <div class="item">
+          <div class="topline"><span class="dish">3. Enchiladas de cochinita pibil</span><span class="price">$210 MXN</span></div>
+          <div class="desc">Tortillas con carne de cerdo en salsa tradicional.</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>bebidas (sin alcohol)</h2>
+        <div class="item">
+          <div class="topline"><span class="dish">1. Jugo natural</span><span class="price">$65 MXN</span></div>
+          <div class="desc">Jugo de frutas frescas.</div>
+        </div>
+        <div class="item">
+          <div class="topline"><span class="dish">2. Café o té</span><span class="price">$52 MXN</span></div>
+          <div class="desc">Bebida caliente tradicional.</div>
+        </div>
+        <div class="item">
+          <div class="topline"><span class="dish">3. Chocolate caliente</span><span class="price">$78 MXN</span></div>
+          <div class="desc">Chocolate mexicano dulce y caliente.</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>la cena</h2>
+        <div class="item">
+          <div class="topline"><span class="dish">1. Tacos de camarón</span><span class="price">$240 MXN</span></div>
+          <div class="desc">Tacos con camarón y salsa ligera.</div>
+        </div>
+        <div class="item">
+          <div class="topline"><span class="dish">2. Carnitas estilo Michoacán</span><span class="price">$210 MXN</span></div>
+          <div class="desc">Carne de cerdo con tortillas y salsa.</div>
+        </div>
+        <div class="item">
+          <div class="topline"><span class="dish">3. Filete para taquear</span><span class="price">$350 MXN</span></div>
+          <div class="desc">Carne de res con tortillas para hacer tacos.</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>postres</h2>
+        <div class="item">
+          <div class="topline"><span class="dish">1. Pan dulce</span><span class="price">$45 MXN</span></div>
+          <div class="desc">Pan dulce recién hecho, suave y dulce.</div>
+        </div>
+        <div class="item">
+          <div class="topline"><span class="dish">2. Natas</span><span class="price">$78 MXN</span></div>
+          <div class="desc">Crema dulce tradicional de México.</div>
+        </div>
+        <div class="item">
+          <div class="topline"><span class="dish">3. Arroz con leche</span><span class="price">$85 MXN</span></div>
+          <div class="desc">Arroz dulce con leche y canela.</div>
+        </div>
+      </section>
+    </div>
+
+    <div class="footer">
+      <strong>Fuentes de investigación:</strong><br>
+      restauranteelcardenal.com<br>
+      Menús y fotos del restaurante El Cardenal<br>
+      tripadvisor.com
+    </div>
+  </div>
+</body>
+</html>
